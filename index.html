@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Rahul Hoysala</title>
+<meta name="description" content="Security researcher">
+<link rel="canonical" href="https://rahulhoysala.me/">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Rahul Hoysala">
+<meta property="og:description" content="Offensive security researcher, exploit developer and CS student.">
+<meta property="og:url" content="https://rahulhoysala.me/">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rahul Hoysala",
+  "url": "https://rahulhoysala.me/",
+  "jobTitle": "Security Researcher",
+  "image": "https://rahulhoysala.me/assets/portrait.jpg",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Vellore Institute of Technology"
+  },
+  "knowsAbout": [
+    "Offensive Security",
+    "Web Application Security",
+    "Binary Exploitation",
+    "Active Directory",
+    "Vulnerability Research"
+  ],
+  "sameAs": [
+    "https://github.com/rahulhoysala",
+    "https://linkedin.com/in/rahul-hoysala",
+    "https://medium.com/@rahulhoysala07",
+    "https://bugcrowd.com/h/Rahul-Hoysala"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --foam:      #eef1f4;
+  --haze:      #a8bcc9;
+  --warm-haze: #e0c3b2;
+
+  --warm:      #f0a878;
+  --cool:      #63d9c4;
+
+  --rule:      rgba(168,188,201,.16);
+  --rule-warm: rgba(240,168,120,.22);
+
+  --measure:   64ch;
+  --wide:      78ch;
+  --rail:      112px;
+
+  --waterline: 175vh;
+
+  --display: "Space Grotesk", "Helvetica Neue", sans-serif;
+  --body:    "IBM Plex Sans", system-ui, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  position:relative;
+  margin:0;
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.68;
+  color:var(--foam);
+  background:#020c1c;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+.sky{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:var(--waterline);
+  z-index:-6;
+  background:linear-gradient(180deg,
+    #241c33   0%,
+    #2e2340   14%,
+    #432c48   32%,
+    #5e3a4c   48%,
+    #7c4a4e   62%,
+    #9d5c50   74%,
+    #bc7355   84%,
+    #d28f61   92%,
+    #e0a570  100%);
+}
+
+.sun{
+  position:absolute;
+  top:0; left:0; right:0;
+  height:var(--waterline);
+  z-index:-5;
+  pointer-events:none;
+  background:
+    radial-gradient(11vw 11vw  at 50% 100%, rgba(255,228,190,.85), transparent 62%),
+    radial-gradient(24vw 22vw  at 50% 100%, rgba(255,190,135,.5),  transparent 66%),
+    radial-gradient(48vw 38vh  at 50% 100%, rgba(238,150,100,.34), transparent 70%),
+    radial-gradient(95vw 60vh  at 50% 100%, rgba(190,105,90,.26),  transparent 74%);
+}
+
+.haze-band{
+  position:absolute;
+  top:calc(var(--waterline) - 26vh);
+  left:0; right:0;
+  height:52vh;
+  z-index:-4;
+  pointer-events:none;
+  background:radial-gradient(60vw 26vh at 50% 50%, rgba(255,196,148,.3), transparent 72%);
+}
+
+.water{
+  position:absolute;
+  top:var(--waterline); bottom:0;
+  left:0; right:0;
+  z-index:-6;
+  background:linear-gradient(180deg,
+    #6d5b58   0%,
+    #4f5560   4%,
+    #38505f   9%,
+    #26455a   16%,
+    #1a3b53   26%,
+    #12314b   42%,
+    #0b2540   60%,
+    #061a33   80%,
+    #020c1c  100%);
+}
+
+.reflection{
+  position:absolute;
+  top:var(--waterline);
+  left:0; right:0;
+  height:90vh;
+  z-index:-5;
+  pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(240,175,125,.5)  0%,
+    rgba(214,140,110,.32) 14%,
+    rgba(170,110,105,.18) 34%,
+    rgba(120,90,110,.07)  62%,
+    transparent          100%);
+}
+
+.glitter{
+  position:absolute;
+  top:var(--waterline);
+  left:0; right:0;
+  height:70vh;
+  z-index:-4;
+  pointer-events:none;
+  background:radial-gradient(16vw 60vh at 50% 0%, rgba(255,214,170,.4), transparent 68%);
+}
+
+.ripples{
+  position:absolute;
+  top:var(--waterline);
+  left:0; right:0;
+  height:55vh;
+  z-index:-3;
+  pointer-events:none;
+  opacity:.5;
+  background:repeating-linear-gradient(180deg,
+    rgba(255,225,200,.09) 0px,
+    rgba(255,225,200,.09) 1px,
+    transparent           1px,
+    transparent           7px);
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 88%);
+          mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 88%);
+}
+
+.shafts{
+  position:absolute;
+  top:calc(var(--waterline) + 40vh);
+  left:0; right:0;
+  height:220vh;
+  z-index:-3;
+  pointer-events:none;
+  opacity:.36;
+  background:
+    radial-gradient(30vw 70vh at 26% 0%, rgba(150,225,215,.14), transparent 72%),
+    radial-gradient(24vw 54vh at 68% 0%, rgba(120,195,225,.12), transparent 72%),
+    radial-gradient(18vw 80vh at 47% 0%, rgba(165,240,225,.09), transparent 74%);
+  background-size:150% 100%, 130% 100%, 170% 100%;
+  animation:shift 70s ease-in-out infinite alternate;
+}
+@keyframes shift{
+  from{ background-position: 0% 0%, 100% 0%, 40% 0%; }
+  to  { background-position:100% 0%,  0% 0%,  0% 0%; }
+}
+
+.snow{
+  position:absolute;
+  top:300vh; bottom:0; left:0; right:0;
+  z-index:-3;
+  pointer-events:none;
+  opacity:.42;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 22%, rgba(200,225,235,.5), transparent),
+    radial-gradient(1px 1px     at 74% 48%, rgba(200,225,235,.4), transparent),
+    radial-gradient(1.5px 1.5px at 42% 78%, rgba(200,225,235,.35), transparent),
+    radial-gradient(1px 1px     at 88% 12%, rgba(200,225,235,.4), transparent),
+    radial-gradient(1px 1px     at 8%  62%, rgba(200,225,235,.3), transparent);
+  background-size:340px 340px;
+  animation:rise 46s linear infinite;
+}
+@keyframes rise{
+  from{ background-position:0 0; }
+  to  { background-position:0 -340px; }
+}
+
+.rail{
+  position:fixed;
+  left:0; top:0; bottom:0;
+  width:var(--rail);
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:1.6rem;
+  padding-left:1.7rem;
+  border-right:1px solid var(--rule);
+  background:linear-gradient(180deg, rgba(36,28,51,.34), rgba(2,12,28,.36));
+  backdrop-filter:blur(4px);
+}
+.rail a{
+  position:relative;
+  display:block;
+  padding-left:17px;
+  font-size:12.5px;
+  line-height:1.3;
+  color:var(--haze);
+  opacity:.46;
+  text-decoration:none;
+  transition:opacity .4s ease, color .4s ease;
+}
+.rail a::before{
+  content:"";
+  position:absolute;
+  left:0; top:.62em;
+  width:8px; height:1px;
+  background:currentColor;
+  transition:all .4s ease;
+}
+.rail a:hover,
+.rail a:focus-visible{ opacity:.85; }
+.rail a.here{ opacity:1; color:var(--cool); }
+.rail a.here::before{
+  width:7px; height:7px; top:.34em;
+  border-radius:50%;
+  box-shadow:0 0 12px currentColor;
+}
+.rail a.here[data-air]{ color:var(--warm); }
+.rail .m{
+  display:block;
+  font-family:var(--mono);
+  font-size:10px;
+  opacity:.55;
+  margin-top:2px;
+}
+
+.page{
+  position:relative;
+  margin-left:var(--rail);
+  padding:0 clamp(1.5rem,6vw,6rem);
+}
+section{
+  max-width:var(--measure);
+  padding:7rem 0;
+  border-bottom:1px solid var(--rule);
+}
+section:last-of-type{ border-bottom:0; }
+section.wide{ max-width:var(--wide); }
+
+#about, #education{ border-bottom-color:var(--rule-warm); }
+
+h1,h2,h3{
+  font-family:var(--display);
+  font-weight:500;
+  line-height:1.14;
+  margin:0;
+}
+h1{
+  font-size:clamp(2rem,4.6vw,3.15rem);
+  font-weight:700;
+  letter-spacing:-.03em;
+}
+h2{
+  font-size:clamp(1.4rem,3vw,1.9rem);
+  letter-spacing:-.02em;
+  margin-bottom:2rem;
+}
+h3{ font-size:1.02rem; letter-spacing:-.01em; }
+
+p{ margin:0 0 1.15rem; }
+p:last-child{ margin-bottom:0; }
+
+:focus-visible{ outline:2px solid var(--cool); outline-offset:4px; border-radius:2px; }
+
+.lede{
+  font-size:1.18rem;
+  line-height:1.62;
+  color:var(--haze);
+  max-width:54ch;
+}
+.prose p{ max-width:64ch; }
+
+a{ color:var(--cool); }
+
+.link{
+  display:inline-block;
+  color:var(--cool);
+  text-decoration:none;
+  padding-bottom:3px;
+  border-bottom:1px solid rgba(99,217,196,.35);
+  transition:border-color .25s ease, color .25s ease;
+}
+.link:hover,
+.link:focus-visible{ color:var(--foam); border-bottom-color:var(--foam); }
+
+.link-warm{
+  color:var(--warm);
+  border-bottom-color:rgba(240,168,120,.4);
+}
+.link-warm:hover,
+.link-warm:focus-visible{ color:#fff; border-bottom-color:#fff; }
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  max-width:76ch;
+  padding:5rem 0 8rem;
+}
+.hero h1{ margin-bottom:1.8rem; max-width:20ch; }
+.hero .lede{ color:var(--warm-haze); max-width:48ch; }
+
+.intro{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:clamp(1.8rem,4vw,3.2rem);
+}
+
+.portrait{
+  position:relative;
+  width:clamp(150px,17vw,210px);
+  aspect-ratio:4/5;
+  border-radius:5px;
+  overflow:hidden;
+  background:linear-gradient(150deg, rgba(255,214,170,.14), rgba(60,40,60,.3));
+  box-shadow:
+    0 0 0 1px rgba(255,205,165,.22),
+    -14px 10px 44px -12px rgba(20,10,25,.55),
+     10px -6px 34px -14px rgba(255,180,130,.4);
+}
+.portrait img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:saturate(.94) contrast(1.02);
+}
+
+.portrait::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(155deg,
+    rgba(255,196,148,.16) 0%,
+    rgba(255,196,148,0)  42%,
+    rgba(40,28,55,.2)   100%);
+}
+
+#about .lede, #education .lede{ color:var(--warm-haze); }
+
+.record{ margin:0; padding:1.6rem 0 0; border-top:1px solid var(--rule-warm); }
+.record div{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.2rem 1.5rem;
+  padding:.7rem 0;
+}
+.record dt{ min-width:9rem; font-size:.86rem; color:var(--warm-haze); opacity:.85; }
+.record dd{ margin:0; font-size:.98rem; }
+
+.domains{ list-style:none; margin:2.2rem 0 0; padding:0; }
+.domains li{ padding:1.35rem 0; border-top:1px solid var(--rule); }
+.domains li:last-child{ border-bottom:1px solid var(--rule); }
+.domains h3{ margin-bottom:.4rem; }
+.domains p{ font-size:.94rem; color:var(--haze); margin:0; max-width:58ch; }
+.tools{
+  font-family:var(--mono);
+  font-size:.79rem;
+  color:var(--haze);
+  opacity:.7;
+  margin-top:.55rem;
+}
+
+.creds{ list-style:none; margin:0; padding:0; }
+.creds li{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.2rem 1.4rem;
+  padding:1.1rem 0;
+  border-top:1px solid var(--rule);
+}
+.creds li:last-child{ border-bottom:1px solid var(--rule); }
+.creds .name{ font-family:var(--display); font-size:1rem; flex:1 1 16rem; }
+.creds .issuer{ font-size:.9rem; color:var(--haze); }
+.creds .year{ font-family:var(--mono); font-size:.8rem; color:var(--haze); opacity:.8; }
+
+table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+th{
+  text-align:left;
+  font-family:var(--body);
+  font-weight:500;
+  font-size:.8rem;
+  color:var(--haze);
+  padding:0 1.2rem .7rem 0;
+  border-bottom:1px solid var(--rule);
+}
+td{
+  padding:.95rem 1.2rem .95rem 0;
+  border-bottom:1px solid var(--rule);
+  vertical-align:top;
+}
+th:last-child, td:last-child{ padding-right:0; }
+.id{ font-family:var(--mono); font-size:.84rem; color:var(--cool); white-space:nowrap; }
+.muted{ color:var(--haze); }
+
+.elsewhere{ list-style:none; margin:0; padding:0; }
+.elsewhere li{ border-top:1px solid var(--rule); }
+.elsewhere li:last-child{ border-bottom:1px solid var(--rule); }
+.elsewhere a{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.2rem 1.4rem;
+  padding:1.1rem 0;
+  text-decoration:none;
+  color:var(--foam);
+  transition:color .25s ease, padding-left .25s ease;
+}
+.elsewhere a:hover{ color:var(--cool); padding-left:.4rem; }
+.elsewhere .where{ font-family:var(--display); font-size:1rem; min-width:8rem; }
+.elsewhere .what{ font-size:.9rem; color:var(--haze); }
+
+footer{
+  position:relative;
+  margin-left:var(--rail);
+  padding:3.5rem clamp(1.5rem,6vw,6rem) 6rem;
+  border-top:1px solid var(--rule);
+  font-size:.86rem;
+  color:var(--haze);
+}
+
+@media (max-width:768px){
+  :root{
+    --rail:0px;
+    --waterline:150vh;
+  }
+  .rail{
+    position:sticky;
+    top:0;
+    width:auto;
+    flex-direction:row;
+    justify-content:flex-start;
+    overflow-x:auto;
+    gap:1.4rem;
+    padding:.75rem 1.4rem;
+    border-right:0;
+    border-bottom:1px solid var(--rule);
+    background:rgba(36,28,51,.92);
+  }
+  .rail .m{ display:none; }
+  .page,footer{ margin-left:0; }
+  section{ padding:4.5rem 0; }
+  .hero{ min-height:82vh; padding:3rem 0 5rem; }
+  .intro{ grid-template-columns:1fr; gap:1.8rem; }
+  .portrait{ width:132px; }
+  .sun{
+    background:
+      radial-gradient(20vw 20vw at 50% 100%, rgba(255,228,190,.85), transparent 62%),
+      radial-gradient(42vw 34vw at 50% 100%, rgba(255,190,135,.5),  transparent 66%),
+      radial-gradient(85vw 34vh at 50% 100%, rgba(238,150,100,.34), transparent 70%),
+      radial-gradient(140vw 52vh at 50% 100%, rgba(190,105,90,.26), transparent 74%);
+  }
+  .glitter{ background:radial-gradient(30vw 55vh at 50% 0%, rgba(255,214,170,.4), transparent 68%); }
+  body{ font-size:16px; }
+  table{ font-size:.86rem; }
+  th,td{ padding-right:.8rem; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .shafts,.snow{ animation:none; }
+  *{ transition-duration:.01ms !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+<div class="sun"></div>
+<div class="haze-band"></div>
+<div class="water"></div>
+<div class="reflection"></div>
+<div class="glitter"></div>
+<div class="ripples"></div>
+<div class="shafts"></div>
+<div class="snow"></div>
+
+<nav class="rail" aria-label="Sections">
+  <a href="#top" data-air>Intro<span class="m">—</span></a>
+  <a href="#about" data-air>About<span class="m">0m</span></a>
+  <a href="#education" data-air>Education<span class="m">40m</span></a>
+  <a href="#skills">Skills<span class="m">400m</span></a>
+  <a href="#credentials">Training<span class="m">900m</span></a>
+  <a href="#cves">CVEs<span class="m">1800m</span></a>
+  <a href="#writing">Writing<span class="m">4200m</span></a>
+  <a href="#contact">Contact<span class="m">6000m</span></a>
+</nav>
+
+<main class="page">
+
+  <header class="hero" id="top">
+    <div class="intro">
+      <div class="portrait">
+        <img src="assets/portrait.jpg"
+             alt="Rahul Hoysala"
+             width="420" height="525"
+             loading="eager" decoding="async">
+      </div>
+      <h1>My name is Rahul Hoysala.<br>I am a security researcher.</h1>
+    </div>
+    <p class="lede">
+    <br>
+    <br>
+      I spend my time practicing low-level security and helping secure IAM solutions. 
+      I am constantly expanding my technical knowledge across multiple domains, including AI security, OT security and GRC. 
+    </p>
+  </header>
+
+  <section id="about" class="prose">
+    <h2>About</h2>
+    <p>
+      I am fueled by a desire to constantly acquire an intimate understanding of technology. I've consistently demonstrated my ability to understand complex technical concepts in a short span of time and to challenge assumptions systems are built on. I approach any new concept or challenge with a deeply analytical mindset and intent, and am always open to learn and absorb new things. In any professional setting, I communicate efficiently with all the stakeholders involved and ensure that my assessment is actionable enough to fix any problem at its root cause. 
+    </p>
+  </section>
+
+  <section id="education" class="prose">
+    <h2>Education</h2>
+    <p class="lede">
+      I am currently pursuing my bachelor's degree in computer science, majoring in cybersecurity. 
+    </p>
+    <dl class="record">
+      <div>
+        <dt>Institution</dt>
+        <dd>Vellore Institute of Technology</dd>
+      </div>
+      <div>
+        <dt>Programme</dt>
+        <dd>B.Tech Computer Science and Engineering (Cybersecurity)</dd>
+      </div>
+      <div>
+        <dt>Years</dt>
+        <dd>2026-present</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="skills">
+    <h2>Technical domains</h2>
+    <p class="lede">
+      I possess a wide range of skills across various domains of cybersecurity. 
+    </p>
+    <ul class="domains">
+      <li>
+        <h3>Web application security</h3>
+        <p class="tools">Burp Suite · ffuf · sqlmap</p>
+      </li>
+      <li>
+        <h3>Binary exploitation and reverse engineering</h3>
+        <p class="tools">Ghidra · GDB · pwntools · IDA · Capstone</p>
+      </li>
+      <li>
+        <h3>Active Directory and Entra ID</h3>
+        <p class="tools">BloodHound · Impacket · Responder · Rubeus · PowerView · AADInternals</p>
+      </li>
+      <li>
+        <h3>Thick clients and Android security</h3>
+        <p class="tools">Jadx · Ghidra · Frida · apktool</p>
+      </li>
+      <li>
+	<h3>Red teaming</h3>
+        <p class="tools">Cobalt Strike · Sliver · Adaptix · Evilginx2</p>
+      </li>
+      <li>
+	<h3>Vulnerability research</h3>
+	<p class="tools">AFL++ · libfuzz · Radare2 · WinDbg</p>
+    </ul>
+  </section>
+
+  <section id="credentials">
+    <h2>Certifications and training</h2>
+    <ul class="creds">
+      <li>
+  	<span class="name">Certified Red Team Operator</span>
+  	<span class="issuer">Zero Point Security</span>
+  	<span class="credential-id"><a href="https://certs.zeropointsecurity.co.uk/b36fe1be-6764-4acf-adcf-7c06686758b0" target="_blank">b36fe1be-6764-4acf-adcf-7c06686758b0</a></span>
+  	<span class="year">2026</span>
+     </li>
+     <li>
+        <span class="name">HTB RastaLabs</span>
+        <span class="issuer">Hack The Box</span>
+        <span class="credential-id">HTBCERT-5EF74DAF38</span>
+        <span class="year">2026</span>
+      </li>
+      <li>
+        <span class="name">HTB Cybernetics</span>
+        <span class="issuer">Hack The Box</span>
+        <span class="credential-id">HTBCERT-69A7165B59</span>
+        <span class="year">2026</span>
+      </li>
+      <li>
+        <span class="name">HTB Offshore</span>
+        <span class="issuer">Hack The Box</span>
+        <span class="credential-id">HTBCERT-CD9104F7DC</span>
+        <span class="year">2026</span>
+      </li>
+      <li>
+        <span class="name">HTB Dante</span>
+        <span class="issuer">Hack The Box</span>
+        <span class="credential-id">HTBCERT-7BDA83DFF2</span>
+        <span class="year">2026</span>
+      </li>
+      <li>
+        <span class="name">HTB Zephyr</span>
+        <span class="issuer">Hack The Box</span>
+        <span class="credential-id">HTBCERT-E872FDBF40</span>
+        <span class="year">2026</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="cves" class="wide">
+    <h2>CVEs</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Identifier</th>
+          <th scope="col">Affected Software</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="id">CVE-2025-50567</td>
+          <td>Saurus CMS</td>
+        </tr>
+        <tr>
+          <td class="id">CVE-2026-25749</td>
+          <td>Vim</td>
+        </tr>
+        <tr>
+          <td class="id">CVE-2026-29776</td>
+          <td>FreeRDP</td>
+        </tr>
+        <tr>
+          <td class="id">CVE-2026-63117</td>
+          <td>FreeRDP</td>
+        </tr>
+        <tr>
+          <td class="id">CVE-2026-50341</td>
+          <td>Microsoft Windows</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="writing" class="prose">
+    <h2>Writing</h2>
+    <p>
+      I occasionally post writeups on Medium about some cool CTF challenges or machines I solved, or some bugs I found. Feel free to check it out. 
+    </p>
+    <p style="margin-top:1.5rem"><a class="link" href="https://medium.com/@rahulhoysala07">Read the writing</a></p>
+  </section>
+
+  <section id="contact" class="prose">
+    <h2>Contact</h2>
+    <p class="lede">
+      I'm always open to connect and have a chat! Please feel free to reach out on LinkedIn. 
+    </p>
+
+    <ul class="elsewhere">
+      <li>
+        <a href="https://linkedin.com/in/rahul-hoysala">
+          <span class="where">LinkedIn</span>
+          <span class="what">Professional background</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/rahulhoysala">
+          <span class="where">GitHub</span>
+          <span class="what">Code, tooling and research repositories</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://medium.com/@rahulhoysala07">
+          <span class="where">Medium</span>
+          <span class="what">Blog posts</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Rahul Hoysala</p>
+</footer>
+
+<script>
+(function(){
+  var marks = document.querySelectorAll('.rail a');
+  var map = {};
+  marks.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        marks.forEach(function(m){ m.classList.remove('here'); });
+        if(map[e.target.id]) map[e.target.id].classList.add('here');
+      }
+    });
+  }, { rootMargin:'-45% 0px -45% 0px' });
+
+  document.querySelectorAll('section, .hero').forEach(function(s){ obs.observe(s); });
+})();
+</script>
+
+</body>
+</html>
